@@ -1,0 +1,29 @@
+name: Public GitHub Actions Runner Test
+
+on:
+  push:
+    branches:
+      - diagnostic/public-actions-runner
+    paths:
+      - .github/workflows/public-runner-test.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runner-check:
+    name: Verify public hosted runner
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout diagnostic repository
+        uses: actions/checkout@v4
+      - name: Confirm runner allocation
+        run: |
+          echo "PUBLIC_REPOSITORY_RUNNER_TEST=STARTED"
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Runner OS: $RUNNER_OS"
+          echo "Runner architecture: $RUNNER_ARCH"
+          echo "PUBLIC_REPOSITORY_RUNNER_TEST=PASSED"
